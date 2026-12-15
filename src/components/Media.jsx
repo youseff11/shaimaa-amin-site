@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { site, film, videos, live } from '../data.js';
 import { IconPlay, IconLive } from './Icons.jsx';
+import { SecHead, Corners } from './Ornaments.jsx';
 
 // بيطلّع رقم فيديو يوتيوب من أي شكل لينك (watch / youtu.be / shorts / live / embed)
 export function ytId(url = '') {
@@ -34,14 +35,13 @@ export default function Media() {
   const hasLive = !!ytId(live.url);
   const extra = videos.filter((v) => ytId(v.url));
   return (
-    <section className="sec alt media" id="film">
+    <section className="sec dark media" id="film">
+      <div className="dark-bg" aria-hidden="true" />
       <div className="wrap">
-        <div className="sec-hd">
-          <p className="eyebrow rv">ليلة العمر</p>
-          <h2 className="h2 rv d1">{film.title || 'فيلم الفرح'}</h2>
-        </div>
+        <SecHead dark script="Our Wedding Film" title={film.title || 'فيلم الفرح'} eyebrow="ليلة العمر" />
 
         <div className="film rv d1">
+          <Corners />
           {hasFilm ? <YouTube url={film.url} title={film.title} big /> : (
             <div className="film-soon">
               <div className="film-soon-in">

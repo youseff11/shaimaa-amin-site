@@ -220,3 +220,126 @@ button { font: inherit; color: inherit; }
   .rv { opacity: 1; transform: none; transition: none; }
   .glow::after, .gold-text, .frame-names, .hero-cue i, .hero-bg, .grid-it { animation: none; }
 }
+
+/* =====================================================================
+   لمسة الفخامة: إطار دهبي، ميدالية، خط Script، زخارف، قسم غامق للفيلم
+   ===================================================================== */
+.script { font-family: 'Great Vibes', 'Cormorant Garamond', cursive; font-weight: 400; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.2; color: var(--gold-d); direction: ltr; letter-spacing: 0; }
+.crest { display: block; width: 150px; height: auto; margin: 0 auto 8px; }
+.sec-hd .script { margin-top: 2px; }
+.sec-hd .h2 { margin-top: 2px; }
+.sec-hd .eyebrow { margin-top: 10px; font-size: 15px; }
+.sec-hd .sec-sub { margin-top: 8px; }
+
+/* أركان مزخرفة */
+.cn { position: absolute; width: 62px; height: 62px; background: url('/images/sh-corner.webp') 0 0 / 100% 100% no-repeat; pointer-events: none; z-index: 2; }
+.cn.a { top: -9px; left: -9px; } .cn.b { top: -9px; right: -9px; transform: scaleX(-1); }
+.cn.c { bottom: -9px; left: -9px; transform: scaleY(-1); } .cn.d { bottom: -9px; right: -9px; transform: scale(-1, -1); }
+
+/* لمعة بتعدّي على الزرار الدهبي */
+.sheen::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(110deg, rgba(255, 255, 255, 0) 40%, rgba(255, 250, 235, .5) 50%, rgba(255, 255, 255, 0) 60%) 150% 0 / 250% 100% no-repeat;
+  animation: sheen 5s 1.2s ease-in-out infinite; }
+@keyframes sheen { 0% { background-position: 150% 0; } 35%, 100% { background-position: -50% 0; } }
+.btn-gold { background: linear-gradient(180deg, #c4a674 0%, #a88a52 48%, #8d7142 100%); }
+
+/* ---------- الواجهة ---------- */
+.hero-bg { background:
+  radial-gradient(58% 52% at 50% 47%, rgba(251, 248, 241, .93), rgba(251, 248, 241, .7) 60%, rgba(233, 222, 200, .58) 100%),
+  linear-gradient(180deg, rgba(249, 247, 242, .4), rgba(249, 247, 242, 0) 25%, rgba(249, 247, 242, 0) 72%, var(--ivory)),
+  url('/images/sh2-hall-m.webp') 50% 38% / cover no-repeat; }
+.dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.hero-frame { position: absolute; inset: calc(var(--nav-h) + 8px) 26px 26px; z-index: 1; pointer-events: none;
+  border: 1px solid rgba(168, 138, 82, .55); box-shadow: 0 0 0 7px rgba(255, 255, 255, .0), inset 0 0 0 7px rgba(255, 255, 255, 0); }
+.hero-frame::after { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(168, 138, 82, .28); }
+.hero-in { z-index: 2; }
+.medal { position: relative; width: 108px; height: 108px; padding: 5px; border-radius: 50%; margin-bottom: 6px; filter: drop-shadow(0 14px 20px rgba(80, 62, 36, .35)); }
+.medal::before { content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, #8d7142, #f6e7bf, #a88a52, #fff3d6, #8d7142, #e9d29c, #8d7142); animation: spin 16s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.medal-in { position: relative; width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; gap: 4px;
+  font-family: 'Aref Ruqaa', serif; font-weight: 700; font-size: 31px; color: var(--gold-d);
+  background: radial-gradient(circle at 38% 30%, #fffdf7, #f6eedd 62%, #eadcbc);
+  box-shadow: inset 0 0 0 1px rgba(168, 138, 82, .6), inset 0 0 0 5px #fbf6ec, inset 0 0 0 6px rgba(168, 138, 82, .35); }
+.medal-in em { font-family: 'Great Vibes', serif; font-style: normal; font-size: 22px; color: var(--gold); }
+.hero-script { margin-top: 10px; font-size: clamp(34px, 3.8vw, 48px); }
+.hero-names { margin-top: 0; }
+.cd { display: flex; align-items: center; justify-content: center; gap: 0; width: auto; margin-top: 30px; }
+.cd-cell { display: flex; align-items: center; }
+.cd-dot { width: 5px; height: 5px; margin: 0 14px; background: var(--gold); transform: rotate(45deg); opacity: .85; }
+.cd-box { min-width: 86px; padding: 15px 10px 11px; border-radius: 3px; background: rgba(255, 255, 255, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 1px rgba(168, 138, 82, .6), inset 0 0 0 4px rgba(255, 255, 255, .7), inset 0 0 0 5px rgba(168, 138, 82, .22), 0 20px 30px -24px rgba(80, 62, 36, .55); }
+.cd-box b { font-size: clamp(32px, 3.6vw, 44px); background: linear-gradient(180deg, #4a3c27, #2b2419); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.cd-box span { letter-spacing: 0; }
+
+/* ---------- المعرض ---------- */
+.gallery { background: radial-gradient(70% 50% at 50% 0%, #fffdf8, var(--ivory)); }
+.grid-it { border-radius: 4px; }
+.grid-it::after { content: ''; position: absolute; inset: 6px; border: 1px solid rgba(255, 253, 248, .75); border-radius: 2px; pointer-events: none; transition: inset .5s var(--ease), border-color .5s ease; }
+.grid-it:hover::after { inset: 10px; border-color: rgba(243, 226, 180, .95); }
+.grid-it:hover { box-shadow: 0 0 0 1px var(--gold), 0 24px 36px -24px rgba(60, 44, 24, .7); }
+.grid-skel i { border-radius: 4px; }
+.soon { border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(168, 138, 82, .55), inset 0 0 0 6px #fffdf8, inset 0 0 0 7px rgba(168, 138, 82, .25); }
+
+/* ---------- قسم الفيلم الغامق ---------- */
+.sec.dark { color: #efe4cc; background: #15110c; overflow: hidden; }
+.dark-bg { position: absolute; inset: 0; background:
+  radial-gradient(60% 50% at 50% 30%, rgba(201, 164, 99, .14), rgba(201, 164, 99, 0) 70%),
+  linear-gradient(180deg, #15110c 0%, rgba(21, 17, 12, .86) 35%, rgba(21, 17, 12, .94) 100%),
+  url('/images/sh2-hall-m.webp') 50% 40% / cover no-repeat; }
+.sec.dark .wrap { position: relative; }
+.sec-hd.is-dark .h2 { color: #f6ecd6; }
+.sec-hd.is-dark .script { color: #d9bf86; }
+.sec-hd.is-dark .eyebrow { color: #c9ad74; }
+.sec-hd.is-dark .eyebrow::before, .sec-hd.is-dark .eyebrow::after { background: linear-gradient(90deg, rgba(217, 191, 134, 0), #d9bf86); }
+.sec.dark .crest, .foot .crest { filter: brightness(1.35) saturate(1.1); }
+.film { position: relative; padding: 12px; border-radius: 4px; background: linear-gradient(145deg, #3b3020, #1c1710 60%, #2c2418);
+  box-shadow: inset 0 0 0 1px rgba(217, 191, 134, .6), inset 0 0 0 6px rgba(0, 0, 0, .25), inset 0 0 0 7px rgba(217, 191, 134, .25), 0 50px 90px -40px rgba(0, 0, 0, .85); }
+.film .yt, .film-soon { border-radius: 2px; }
+.film .cn { width: 70px; height: 70px; }
+.film-soon::before { background: linear-gradient(180deg, rgba(21, 17, 12, .35), rgba(21, 17, 12, .78)); }
+.sec.dark .mcard { background: rgba(255, 248, 230, .04); box-shadow: inset 0 0 0 1px rgba(217, 191, 134, .35); border-radius: 4px; }
+.sec.dark .mcard-k { color: #d9bf86; }
+.sec.dark .mcard-k svg { color: #d9bf86; }
+.sec.dark .mcard-soon { background: rgba(255, 248, 230, .05); border-radius: 2px; }
+.sec.dark .mcard-h { color: #f6ecd6; }
+.sec.dark .mcard-b { color: rgba(239, 228, 204, .72); }
+.sec.dark .yt { border-radius: 2px; }
+
+/* ---------- شريط الدعوة ---------- */
+.band-txt .crest { margin-bottom: 2px; }
+.band-txt .script { margin-top: 2px; }
+.frame-wrap { position: relative; padding: 14px; border: 1px solid rgba(168, 138, 82, .5); background: rgba(255, 253, 248, .6); }
+.frame-wrap::after { content: ''; position: absolute; inset: 6px; border: 1px solid rgba(168, 138, 82, .22); pointer-events: none; }
+.frame-wrap .frame { box-shadow: 0 30px 60px -36px rgba(60, 44, 24, .6); }
+.frame-wrap .cn { width: 54px; height: 54px; }
+
+/* ---------- الفوتر الغامق ---------- */
+.foot { background: #15110c; color: #e9dcc0; box-shadow: none; padding: 74px 0 30px; }
+.foot .foot-k { font-size: 34px; color: #d9bf86; }
+.foot .gold-text { background-image: linear-gradient(105deg, #b8954f 0%, #e6cf98 38%, #fff3d6 50%, #e6cf98 62%, #b8954f 100%); }
+.foot-d { color: #efe4cc; }
+.foot-d::before, .foot-d::after { background: linear-gradient(90deg, rgba(217, 191, 134, 0), #d9bf86); }
+.foot-by { color: rgba(239, 228, 204, .6); }
+.foot-by b { color: #d9bf86; }
+
+@media (max-width: 760px) {
+  .hero-frame { inset: calc(var(--nav-h) + 4px) 10px 12px; }
+  .hero-frame .cn { width: 44px; height: 44px; }
+  .medal { width: 92px; height: 92px; }
+  .medal-in { font-size: 27px; }
+  .cd-box { min-width: 64px; padding: 12px 6px 9px; }
+  .cd-dot { margin: 0 6px; width: 4px; height: 4px; }
+  .film { padding: 7px; }
+  .film .cn { width: 46px; height: 46px; }
+  .crest { width: 120px; }
+}
+@media (max-width: 380px) {
+  .cd-box { min-width: 58px; }
+  .cd-dot { margin: 0 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .medal::before, .sheen::before { animation: none; }
+}
+.hero-script { line-height: 1.45; margin-bottom: 4px; }
+@media (max-width: 760px) { .hero-script { margin-bottom: 8px; } }

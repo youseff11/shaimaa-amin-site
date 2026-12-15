@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { drive } from '../data.js';
 import { IconCamera, IconUpload, IconClose, IconChevron, IconPlay, IconFolder } from './Icons.jsx';
+import { SecHead } from './Ornaments.jsx';
 
 const folderUrl = (id) => 'https://drive.google.com/drive/folders/' + id;
 const thumb = (id, w) => 'https://drive.google.com/thumbnail?id=' + id + '&sz=w' + w;
@@ -83,11 +84,7 @@ export default function Gallery() {
   return (
     <section className="sec gallery" id="gallery">
       <div className="wrap">
-        <div className="sec-hd">
-          <p className="eyebrow rv">لحظاتنا بعيونكم</p>
-          <h2 className="h2 rv d1">صور وفيديوهات المعازيم</h2>
-          <p className="sec-sub rv d2">صوّروا وارفعوا .. كل صورة بتترفع بتظهر هنا لوحدها.</p>
-        </div>
+        <SecHead script="Moments Through Your Eyes" title="صور وفيديوهات المعازيم" eyebrow="لحظاتنا بعيونكم" sub="صوّروا وارفعوا .. كل صورة بتترفع بتظهر هنا لوحدها." />
 
         {live && files === null && <div className="grid-skel" aria-hidden="true">{Array.from({ length: 8 }).map((_, i) => <i key={i} />)}</div>}
 
@@ -122,7 +119,7 @@ export default function Gallery() {
 
         {upload && (
           <div className="g-act rv">
-            <a className="btn btn-gold btn-lg glow" href={upload} target="_blank" rel="noopener"><IconUpload /> ارفع صورك وفيديوهاتك</a>
+            <a className="btn btn-gold btn-lg glow sheen" href={upload} target="_blank" rel="noopener"><IconUpload /> ارفع صورك وفيديوهاتك</a>
             {folderId && <a className="btn btn-line" href={folderUrl(folderId)} target="_blank" rel="noopener"><IconFolder /> افتح الفولدر كله</a>}
           </div>
         )}
