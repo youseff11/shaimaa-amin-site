@@ -3,12 +3,9 @@ import { site } from '../data.js';
 import { IconEnvelope, IconMenu, IconClose } from './Icons.jsx';
 
 const LINKS = [
-  ['#invite', 'الدعوة'],
-  ['#date', 'الموعد'],
-  ['#program', 'البرنامج'],
-  ['#place', 'المكان'],
-  ['#album', 'الألبوم'],
-  ['#media', 'الفيديو'],
+  ['#gallery', 'صور المعازيم'],
+  ['#film', 'فيلم الفرح'],
+  ['#invitation', 'الدعوة'],
 ];
 
 export default function Nav() {
