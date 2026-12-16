@@ -8,7 +8,7 @@ export const site = {
   date: '2027-01-11T19:00:00+02:00', // ميعاد الفرح (توقيت مصر) — للعداد
   dateText: '11.01.2027',
   dateLong: 'الاثنين 11 يناير 2027',
-  place: 'القلج – الخانكة',
+  place: 'قاعة الماسة – القلج، الخانكة',
 
   // الدعوة نفسها على بهجة (فيها كل التفاصيل وتأكيد الحضور)
   invitationUrl: 'https://www.bahja-invitations.com/i/shaimaa-amin/',
