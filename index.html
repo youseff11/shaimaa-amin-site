@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cinzel:wght@400;500&family=Cormorant+Garamond:wght@500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Pinyon+Script&display=swap">
-<link rel="preload" as="image" href="img/doors-frame.webp">
+
 <style>
 /* Royal White Luxury — ivory fields, champagne gold accents, warm brown ink */
 :root{color-scheme:light dark;--iv:#FAF8F3;--off:#F7F3EE;--champ:#C7A86D;--beige:#DCCDB8;--ant:#B59A65;--deep:#967B4E;--brown:#594832;
@@ -167,7 +167,7 @@ textarea.inp{min-height:110px;resize:vertical}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes pulse{0%,100%{box-shadow:0 10px 24px -12px rgba(150,123,78,.75),0 0 0 0 rgba(199,168,109,.45)}50%{box-shadow:0 10px 24px -12px rgba(150,123,78,.75),0 0 0 12px rgba(199,168,109,0)}}
 </style>
-<div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="افتتاحية الدعوة">
+<div id="intro" class="intro" hidden role="dialog" aria-modal="true" aria-label="افتتاحية الدعوة">
   <div class="in-bg"></div>
   <div class="stage" id="stage">
     <div class="st-hall"></div>
@@ -321,7 +321,6 @@ body.dkmin .dkpill{display:inline-flex;align-items:center;gap:6px}
   <div id="menuBody"></div>
   <div class="sh-foot">
     <a class="btn soft sm" href="#share"><svg class="ic"><use href="#i-qr"/></svg>رمز QR والمشاركة</a>
-    <button class="btn soft sm" data-act="replay"><svg class="ic"><use href="#i-refresh"/></svg>إعادة الافتتاحية</button>
     <a class="btn ghost sm" href="#admin"><svg class="ic"><use href="#i-key"/></svg>لوحة العروسين</a>
   </div>
 </div>
@@ -332,7 +331,7 @@ body.dkmin .dkpill{display:inline-flex;align-items:center;gap:6px}
   <p style="font-weight:600;font-size:14.5px;margin-bottom:6px">مرحلة الموقع</p>
   <div class="seg" id="pvPhase"><button data-ph="auto">تلقائي</button><button data-ph="before">قبل</button><button data-ph="during">أثناء</button><button data-ph="after">بعد</button></div>
   <label class="field"><span>ادخل كمدعوّ (رابط شخصي)</span><select class="inp" id="pvGuest"></select></label>
-  <div class="row"><button class="btn sm" data-act="replay">إعادة الافتتاحية</button><a class="btn soft sm" href="#admin">لوحة العروسين</a><button class="btn ghost sm" data-act="reset">مسح بيانات التجربة</button></div>
+  <div class="row"><a class="btn soft sm" href="#admin">لوحة العروسين</a><button class="btn ghost sm" data-act="reset">مسح بيانات التجربة</button></div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div class="dlg" id="dlg" hidden><div class="dlg-b card" role="dialog" aria-modal="true"><button class="ibtn dlg-x" data-close aria-label="إغلاق"><svg class="ic"><use href="#i-x"/></svg></button><div id="dlgC"></div></div></div>
@@ -1348,7 +1347,7 @@ $('#musBtn').onclick=()=>Music.on?Music.stop():Music.start();
 
 /* ============ intro ============ */
 const intro=$('#intro');let dustOn=false;
-function showIntro(force){if(!force&&(store.get('ea-seen',0)||location.hash==='#admin')){intro.hidden=true;return}
+function showIntro(force){/* المقدمة متشالة (طلب العميلة 17/12) */ if(true){intro.hidden=true;return}
  intro.hidden=false;intro.className='intro';$$('#intro .leaf,#intro .in-ui,#intro .st-glow').forEach(e=>e.style.cssText='');document.body.style.overflow='hidden';renderGuestBits();setTimeout(()=>$('#openDoors').focus(),60)}
 function openDoors(){if($('#inMusic').checked)Music.start();
  if(reduced){intro.classList.add('opening','entering','scene');startDust();return}
