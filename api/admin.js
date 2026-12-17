@@ -5,11 +5,21 @@ import { sql, ensureSchema, getKV, driveFiles, driveInfo, itemOut, readBody, sen
 const KV_OK = ['set', 'program', 'paper', 'mediaStatus'];
 const tries = new Map(); // محاولات الدخول لكل IP (حماية بسيطة من التخمين)
 
+// رقم لوحة العروسين: لو ADMIN_PIN متحط في Vercel هو اللي بيتاخد بيه،
+// وإلا بنقارن ببصمة scrypt للرقم (مش الرقم نفسه) — salt:hash
+const PIN_HASH = process.env.ADMIN_PIN_HASH || 'b46b6f09bad258d6a5e4d51f886cf449:9e2453b1af2a7fb6f8def5ef04c2cefd93124bd3447e4faba81885252a46a89e';
+
 function pinOk(pin) {
+  if (typeof pin !== 'string' || !pin || pin.length > 64) return false;
   const real = process.env.ADMIN_PIN || '';
-  if (!real || typeof pin !== 'string') return false;
-  const a = crypto.createHash('sha256').update(pin).digest(), b = crypto.createHash('sha256').update(real).digest();
-  return crypto.timingSafeEqual(a, b);
+  if (real) {
+    const a = crypto.createHash('sha256').update(pin).digest(), b = crypto.createHash('sha256').update(real).digest();
+    return crypto.timingSafeEqual(a, b);
+  }
+  const [salt, hex] = PIN_HASH.split(':');
+  if (!salt || !hex) return false;
+  const got = crypto.scryptSync(pin, salt, 32, { N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024 });
+  return crypto.timingSafeEqual(got, Buffer.from(hex, 'hex'));
 }
 
 export default async function handler(req, res) {
