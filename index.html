@@ -886,9 +886,8 @@ body.dkmin .dkpill{display:inline-flex;align-items:center;gap:6px}
   <div class="wrap vbody">
     <div class="vlock-hide">
       <div class="acts">
-        <label class="act"><input type="file" id="upCam" accept="image/*" capture="environment"><span class="ring"><svg class="ic"><use href="#i-cam"/></svg></span>التقاط صورة<small>بكاميرا الهاتف</small></label>
-        <label class="act"><input type="file" id="upImg" accept="image/*" multiple><span class="ring"><svg class="ic"><use href="#i-gallery"/></svg></span>رفع الصور<small>عدة صور دفعة واحدة</small></label>
-        <label class="act"><input type="file" id="upVid" accept="video/*" multiple><span class="ring"><svg class="ic"><use href="#i-vid"/></svg></span>رفع الفيديوهات<small>حتى 500 ميجابايت للملف</small></label>
+        <a class="act" data-drive-up href="#" target="_blank" rel="noopener"><span class="ring"></span>ارفعوا صوركم وفيديوهاتكم<small>على فولدر Google Drive بتاع الفرح</small></a>
+        <span hidden><input type="file" id="upCam"><input type="file" id="upImg"><input type="file" id="upVid"></span>
         <a class="act" href="#gal" data-scroll="gal"><span class="ring"><svg class="ic"><use href="#i-eye"/></svg></span>مشاهدة الألبوم<small id="galCount">—</small></a>
       </div>
       <div class="upname"><label class="field"><span>اسمك ليظهر مع مشاركتك (اختياري)</span><input class="inp" id="upName" autocomplete="name" placeholder="مثال: سارة"></label></div>
@@ -898,7 +897,7 @@ body.dkmin .dkpill{display:inline-flex;align-items:center;gap:6px}
     <div class="shead" style="margin-top:46px" id="gal"><span class="en">Guests Album</span><h2>ألبوم المدعوين</h2></div>
     <div class="tabs" id="galTabs"><button data-f="all" class="on">الكل</button><button data-f="image">الصور</button><button data-f="video">الفيديوهات</button><button data-f="mine">مشاركاتي</button></div>
     <div class="gal" id="galGrid"></div>
-    <p style="text-align:center;margin-top:8px"><span class="demo">الصور المعروضة تجريبية مأخوذة من هوية الدعوة</span></p>
+    <p style="text-align:center;margin-top:8px"><span class="demo">الصور والفيديوهات معروضة من فولدر الفرح على Google Drive وبتتحدّث لوحدها</span></p>
     <div class="privacy card"><svg class="ic"><use href="#i-shield"/></svg><p>لا يُنشر أي محتوى للعامة قبل مراجعة العروسين وموافقتهما. تُحفظ النسخة الأصلية لكل ملف، ويُعرض للمدعوين نسخة محسّنة خفيفة لتوفير الإنترنت.</p></div>
   </div>
 </section>
@@ -963,8 +962,8 @@ body.dkmin .dkpill{display:inline-flex;align-items:center;gap:6px}
     <div class="vlock-hide">
       <div class="vc card">
         <div class="acts">
-          <label class="act"><input type="file" id="vcCam" accept="video/*" capture="user"><span class="ring"><svg class="ic"><use href="#i-vid"/></svg></span>سجّل الآن<small>بالكاميرا الأمامية</small></label>
-          <label class="act"><input type="file" id="vcPick" accept="video/*"><span class="ring"><svg class="ic"><use href="#i-up"/></svg></span>اختر فيديو<small>حتى دقيقتين</small></label>
+          <a class="act" data-drive-up href="#" target="_blank" rel="noopener"><span class="ring"></span>ارفعوا تهنئتكم بالفيديو<small>على فولدر Google Drive بتاع الفرح</small></a>
+          <span hidden><input type="file" id="vcCam"><input type="file" id="vcPick"></span>
         </div>
         <div id="vcOut" hidden>
           <video id="vcPrev" controls playsinline controlslist="nodownload"></video>
@@ -1183,7 +1182,7 @@ details.pan[open] summary::after{content:"−"}
       <p>مساحة خاصة بالشيماء وأمين لإدارة الدعوات والردود والذكريات.</p>
       <label class="field" style="text-align:start"><span>رمز الدخول</span><input class="inp" id="admPin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••"></label>
       <button class="btn" type="submit" style="width:100%"><svg class="ic"><use href="#i-key"/></svg>دخول</button>
-      <p class="hint" style="margin-top:12px">رمز المعاينة التجريبي: <b>2027</b> — في النسخة النهائية يكون الدخول بالبريد الإلكتروني ورمز تحقق من خلال مزود مصادقة آمن.</p>
+      
     </form>
     <div id="admApp" hidden>
       <div class="adm-h"><h1>لوحة العروسين<small id="admSub"></small></h1><a class="btn soft sm" href="#home"><svg class="ic"><use href="#i-home"/></svg>الموقع</a><button class="btn ghost sm" id="admOut">خروج</button></div>
@@ -1251,10 +1250,60 @@ function seed(){
  return {v:2,guests,media,wishes,advice,voice,vids,program,visits,paper:[null,null,null,null],cur:null,
   set:{phaseMode:'auto',afterDays:100,autoPublish:false,liveState:'auto',liveUrl:'',mapUrl:'',base:'https://alshaimaa-amin.vercel.app',plan:100,hidden:{},filmName:'',texts:{},backup:true}};
 }
-const KEY='ea-royal-v2';
-let S=store.get(KEY,null);if(!S||S.v!==2)S=seed();S.set.afterDays=S.set.afterDays||100;
-function save(){if(!store.set(KEY,S)){/* storage full: drop heavy thumbnails, keep metadata */S.media.forEach(m=>{if(m.thumb&&!m.demo)m.thumb=null});S.paper=[null,null,null,null];store.set(KEY,S)}}
-S.visits[todayKey()]=(S.visits[todayKey()]||0)+1;save();
+const KEY='ea-royal-v3';
+/* الموقع الحقيقي: من غير مدعوين/أمنيات/رسايل تجريبية — كل ده جاي من السيرفر (Neon)، والصور من الدرايف */
+function fresh(){const s=seed();s.v=3;s.guests=[];s.wishes=[];s.advice=[];s.voice=[];s.vids=[];s.visits={};s.media=s.media.filter(m=>m.album==='pro');return s}
+let S=store.get(KEY,null);if(!S||S.v!==3)S=fresh();S.set.afterDays=S.set.afterDays||100;
+function save(){if(!store.set(KEY,S)){S.paper=[null,null,null,null];store.set(KEY,S)}Sync.queue()}
+
+/* ============ server sync (Vercel API + Neon) ============ */
+const API='/api';
+const DEV=(()=>{let d=null;try{d=localStorage.getItem('ea-dev')}catch(e){}if(!d){d=uid()+uid()+uid();try{localStorage.setItem('ea-dev',d)}catch(e){}}return d})();
+const VB={};/* تسجيلات صوتية لسه هتترفع */
+const isAdm=()=>ses.get('ea-adm')==='1'&&!!ses.get('ea-pin');
+const COLLS=['wishes','advice','voice'];
+const DRV={folder:'',upload:''};
+const dThumb=(id,w)=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+w;
+const strip=x=>{const o=Object.assign({},x);delete o.mine;delete o.hasAudio;return o};
+const b64=blob=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r(null);f.readAsDataURL(blob)});
+const post=(path,obj)=>fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)});
+const Sync={prev:null,ready:false,busy:false,timer:0,driveIds:[],failed:false,
+ mediaStatus(){const o={};this.driveIds.forEach(id=>{const m=S.media.find(x=>x.drive===id);const st=m?m.status:'rejected';if(st!=='approved')o[id]=st});return o},
+ snap(){const m=a=>Object.fromEntries((a||[]).filter(x=>!x.demo).map(x=>[x.id,JSON.stringify(strip(x))]));const o={set:JSON.stringify(S.set),program:JSON.stringify(S.program),paper:JSON.stringify(S.paper),guests:m(S.guests),ms:JSON.stringify(this.mediaStatus())};COLLS.forEach(c=>o[c]=m(S[c]));return o},
+ queue(){if(!this.ready)return;clearTimeout(this.timer);this.timer=setTimeout(()=>this.flush(),350)},
+ async flush(){if(!this.ready)return;if(this.busy){this.queue();return}const now=this.snap(),p=this.prev||now,adm=isAdm(),ops=[];
+  const diff=(a,b,up,del)=>{Object.keys(a).forEach(id=>{if(a[id]!==b[id])ops.push(up(id))});if(del)Object.keys(b).forEach(id=>{if(!(id in a))ops.push(del(id))})};
+  if(adm){['set','program','paper'].forEach(k=>{if(now[k]!==p[k])ops.push({t:'kv',k,v:JSON.parse(now[k])})});if(now.ms!==p.ms)ops.push({t:'kv',k:'mediaStatus',v:JSON.parse(now.ms)});
+   diff(now.guests,p.guests,id=>({t:'guest',g:strip(S.guests.find(x=>x.id===id))}),id=>({t:'delGuest',id}));
+   COLLS.forEach(c=>diff(now[c],p[c],id=>({t:'item',coll:c,item:strip(S[c].find(x=>x.id===id))}),id=>({t:'delItem',coll:c,id})))}
+  else{const g=curGuest();if(g&&g.rsvp&&now.guests[g.id]!==p.guests[g.id])ops.push({t:'rsvp',code:g.code,rsvp:g.rsvp});
+   for(const c of COLLS)for(const id of Object.keys(now[c]))if(!(id in p[c])){const it=S[c].find(x=>x.id===id);if(it&&it.mine){const op={t:'add',coll:c,item:strip(it)};if(c==='voice'&&VB[id])op.audio=await b64(VB[id]);ops.push(op)}}}
+  if(!ops.length){this.prev=now;return}
+  this.busy=true;try{const r=await post(adm?'/admin':'/sync',adm?{pin:ses.get('ea-pin'),ops}:{dev:DEV,ops});
+   if(r.status===401&&adm){ses.set('ea-adm','0');ses.set('ea-pin','');toast('انتهت جلسة لوحة العروسين — ادخلوا تاني');this.busy=false;return this.load()}
+   if(!r.ok)throw new Error(r.status);const j=await r.json();this.prev=now;this.failed=false;
+   if(adm&&j.state){this.merge(j.state,true);this.paint()}
+  }catch(e){if(!this.failed)toast('تعذّر الحفظ على السيرفر — هنحاول تاني تلقائيًا');this.failed=true;setTimeout(()=>this.queue(),6000)}finally{this.busy=false}},
+ merge(st,adm){if(st.set)S.set=Object.assign({},S.set,st.set);if(st.program)S.program=st.program;if(st.paper)S.paper=st.paper;
+  if(st.drive){DRV.folder=st.drive.folder||'';DRV.upload=st.drive.upload||''}
+  if(adm)S.guests=st.guests||[];else{const g=st.guest;S.guests=g?[g]:S.guests.filter(x=>x.code===S.cur).slice(0,1)}
+  COLLS.forEach(c=>{if(st[c])S[c]=st[c]});
+  if(adm&&st.visits)S.visits=st.visits;
+  const ms=st.mediaStatus||{};this.driveIds=(st.media||[]).map(f=>f.id);
+  const dm=(st.media||[]).filter(f=>adm||ms[f.id]!=='rejected').map(f=>({id:'gd_'+f.id,drive:f.id,kind:f.kind,album:'guests',thumb:dThumb(f.id,600),full:dThumb(f.id,1800),ar:f.w&&f.h?Math.min(Math.max(f.w/f.h,.6),1.8).toFixed(3)+'/1':'1/1',cap:f.kind==='video'?'فيديو':'',by:'',name:f.name,status:ms[f.id]||'approved',at:f.at}));
+  S.media=S.media.filter(m=>m.album==='pro').concat(dm);
+  store.set(KEY,S);this.prev=this.snap()},
+ paint(){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.closest('#v-admin'))return;applyTexts();renderNav();renderPhaseUI();renderGuestBits();$$('[data-drive-up]').forEach(e=>{e.href=DRV.upload||'#';e.classList.toggle('off',!DRV.upload)});route()},
+ async load(){const adm=isAdm();let code=S.cur;const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('invite-'))code=h.slice(7);
+  try{const r=adm?await post('/admin',{pin:ses.get('ea-pin'),ops:[]}):await fetch(API+'/state?dev='+encodeURIComponent(DEV)+(code?'&code='+encodeURIComponent(code):''));
+   if(adm&&r.status===401){ses.set('ea-adm','0');ses.set('ea-pin','');return this.load()}
+   if(!r.ok)throw new Error(r.status);const j=await r.json();this.merge(j.state,adm)}catch(e){if(!this.prev)this.prev=this.snap()}
+  this.ready=true;this.paint()},
+ async login(pin){try{const r=await post('/admin',{pin,ops:[]});if(!r.ok)return false;const j=await r.json();ses.set('ea-adm','1');ses.set('ea-pin',pin);this.merge(j.state,true);this.paint();return true}catch(e){return false}},
+ logout(){ses.set('ea-adm','0');ses.set('ea-pin','');this.ready=false;this.load()},
+ start(){this.load();if(!ses.get('ea-visit')){ses.set('ea-visit','1');post('/sync',{dev:DEV,ops:[{t:'visit',day:todayKey()}]}).catch(()=>{})}
+  setInterval(()=>{if(document.hidden||isAdm()||this.busy)return;const before=JSON.stringify([S.media.length,S.wishes.length,S.voice.length,S.advice.length]);
+   fetch(API+'/state?dev='+encodeURIComponent(DEV)+(S.cur?'&code='+encodeURIComponent(S.cur):'')).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;this.merge(j.state,false);if(JSON.stringify([S.media.length,S.wishes.length,S.voice.length,S.advice.length])!==before&&['home','moments','wishes','voice','advice'].includes(cur))this.paint()}).catch(()=>{})},60000)}};
 
 /* ============ sections & phases ============ */
 const SEC=[
@@ -1430,7 +1479,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
   else if(t==='copyAddr')copy(VENUE,'تم نسخ العنوان');
   else if(t==='copyLink')copy(linkFor(a.dataset.to),'تم نسخ الرابط');
   else if(t==='replay'){closeMenu();$('#pv').classList.remove('open');showIntro(true)}
-  else if(t==='reset')askConfirm('مسح بيانات التجربة؟','سيعود الموقع لبياناته التجريبية الأصلية: المدعوون والردود والمشاركات في هذا المتصفح فقط.','مسح وإعادة التحميل',()=>{store.del(KEY);store.del('ea-seen');location.reload()});
+  else if(t==='reset')askConfirm('مسح النسخة المحفوظة على الجهاز؟','هيتمسح الكاش اللي على الجهاز ده بس وهيتحمّل كل شيء من السيرفر تاني.','مسح وإعادة التحميل',()=>{store.del(KEY);store.del('ea-seen');location.reload()});
  }
  const sc=e.target.closest('[data-scroll]');if(sc){e.preventDefault();$('#'+sc.dataset.scroll).scrollIntoView({behavior:reduced?'auto':'smooth'})}});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!dlgEl.hidden)dlgClose();else if(!$('#lb').hidden)lbClose();else if($('#menu').classList.contains('open'))closeMenu();else $('#pv').classList.remove('open')}});
@@ -1536,7 +1585,7 @@ const tileBg=m=>m.thumb?`background-image:url(${m.thumb});background-size:cover;
 function tileHTML(m){return `<button class="tile" data-id="${esc(m.id)}" aria-label="${esc(m.cap||m.name||'صورة')}"><div class="ph" style="aspect-ratio:${m.ar||'1/1'};${tileBg(m)}"></div>${m.kind==='video'?`<span class="pl">${ico('play')}</span>`:''}${m.status==='pending'?'<span class="pend">بانتظار مراجعة العروسين</span>':''}<span class="cap">${esc(m.cap||'')}${m.by?` · ${esc(m.by)}`:''}</span></button>`}
 let lbList=[];
 function lbOpen(list,id){lbList=list;const i=Math.max(0,list.findIndex(m=>m.id===id));const T=$('#lbT');
- T.innerHTML=list.map(m=>{const vsrc=URLS[m.id]||m.video;if(m.kind==='video'&&vsrc)return `<div class="lb-s"><video src="${esc(vsrc)}" controls playsinline controlslist="nodownload" disablepictureinpicture preload="metadata"></video></div>`;
+ T.innerHTML=list.map(m=>{if(m.drive&&m.kind==='video')return `<div class="lb-s"><iframe src="https://drive.google.com/file/d/${esc(m.drive)}/preview" allow="autoplay; fullscreen" allowfullscreen style="width:min(100%,960px);aspect-ratio:16/9;border:0;border-radius:12px;background:#000"></iframe></div>`;if(m.drive)return `<div class="lb-s"><div class="ph" style="background-image:url(${m.full})"></div></div>`;const vsrc=URLS[m.id]||m.video;if(m.kind==='video'&&vsrc)return `<div class="lb-s"><video src="${esc(vsrc)}" controls playsinline controlslist="nodownload" disablepictureinpicture preload="metadata"></video></div>`;
   const src=URLS[m.id]||m.thumb;const arv=(m.ar||'1/1').split('/');const r=arv[0]/(arv[1]||1);
   return src?`<div class="lb-s"><div class="ph" style="background-image:url(${src})"></div></div>`:`<div class="lb-s"><div class="ph" style="height:auto;aspect-ratio:${m.ar};width:min(100%,calc(72svh * ${r.toFixed(3)}));background-image:url(${m.src});background-size:${m.bs};background-position:${m.pos}"></div></div>`}).join('');
  $('#lb').hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>{T.children[i].scrollIntoView({inline:'center',block:'nearest'});lbMeta()})}
@@ -1619,19 +1668,19 @@ function recFallback(){$('#recHint').innerHTML='الميكروفون غير مت
 function recReady(blob){rBlob=blob;const u=URL.createObjectURL(blob);$('#recAudio').src=u;$('#recOut').hidden=false;$('#recHint').textContent='استمعوا لرسالتكم، ثم أرسلوها للعروسين.';waveIdle()}
 $('#recFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(kindOf(f)!=='audio'){toast('اختاروا ملفًا صوتيًا');return}if(f.size>LIM.audio){toast('الملف أكبر من 20 ميجابايت');return}rDur=0;const a=new Audio();a.src=URL.createObjectURL(f);a.onloadedmetadata=()=>{rDur=a.duration||0};recReady(f);$('#recTime').textContent='—'};
 $('#recRedo').onclick=()=>{$('#recOut').hidden=true;rBlob=null;$('#recTime').textContent='00:00';$('#recHint').textContent='اضغط للتسجيل، ثم اضغط مرة أخرى للإيقاف. الحد الأقصى 60 ثانية.'};
-$('#recSend').onclick=()=>{if(!rBlob)return;const id=uid(),pub=S.set.autoPublish;URLS[id]=URL.createObjectURL(rBlob);S.voice.unshift({id,name:$('#recName').value.trim()||'ضيف',dur:Math.round(rDur)||0,at:Date.now(),status:pub?'approved':'pending',mine:true,size:rBlob.size});save();$('#recRedo').click();$('#recName').value='';renderVoice();toast(pub?'وصلت رسالتكم الصوتية':'وصلت رسالتكم الصوتية للعروسين — شكرًا')};
+$('#recSend').onclick=()=>{if(!rBlob)return;const id=uid(),pub=S.set.autoPublish;URLS[id]=URL.createObjectURL(rBlob);VB[id]=rBlob;S.voice.unshift({id,name:$('#recName').value.trim()||'ضيف',dur:Math.round(rDur)||0,at:Date.now(),status:pub?'approved':'pending',mine:true,size:rBlob.size});save();$('#recRedo').click();$('#recName').value='';renderVoice();toast(pub?'وصلت رسالتكم الصوتية':'وصلت رسالتكم الصوتية للعروسين — شكرًا')};
 let player=null,playing=null;
 function renderVoice(){const L=S.voice.filter(x=>x.status==='approved'||(x.mine&&x.status!=='rejected'));
  $('#vList').innerHTML=L.map(x=>`<div class="vi card"><button class="pb" data-play="${x.id}" aria-label="تشغيل رسالة ${esc(x.name)}">${ico(playing===x.id?'pause':'play')}</button><div><b>${esc(x.name)}</b>${x.status==='pending'?' <span class="kind">بانتظار المراجعة</span>':''}<div class="mw">${Array.from({length:28},(_,i)=>`<i style="height:${6+Math.abs(Math.sin((i+1)*(x.dur||7)*.37))*18}px"></i>`).join('')}</div></div><time>${x.dur?fmtT(x.dur):'—'}</time></div>`).join('')}
 $('#vList').onclick=e=>{const b=e.target.closest('[data-play]');if(!b)return;const id=b.dataset.play;if(playing===id&&player){player.pause();playing=null;renderVoice();return}
- if(!URLS[id]){toast('رسالة تجريبية — التشغيل يعمل مع الرسائل الحقيقية');return}if(player)player.pause();player=new Audio(URLS[id]);player.play().catch(()=>{});playing=id;player.onended=()=>{playing=null;renderVoice()};renderVoice()};
+ const au=URLS[id]||(API+'/voice?id='+encodeURIComponent(id));if(player)player.pause();player=new Audio(au);player.onerror=()=>{toast('الرسالة الصوتية مش متاحة');playing=null;renderVoice()};player.play().catch(()=>{});playing=id;player.onended=()=>{playing=null;renderVoice()};renderVoice()};
 R.voice=renderVoice;
 
 /* ============ video congratulations ============ */
 let vcFile=null;
 ['#vcCam','#vcPick'].forEach(s=>$(s).addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(kindOf(f)!=='video'){toast('اختاروا ملف فيديو');return}if(f.size>LIM.congrats){toast('الفيديو أكبر من 300 ميجابايت');return}vcFile=f;$('#vcPrev').src=URL.createObjectURL(f);$('#vcOut').hidden=false}));
 $('#vcSend').onclick=()=>{if(!vcFile)return;addFiles([vcFile],'#vcQ','congrats');vcFile=null;$('#vcPrev').removeAttribute('src');$('#vcOut').hidden=true;toast('جارٍ إرسال التهنئة…')};
-function renderVideo(){const L=S.vids.filter(x=>x.status==='approved'||(x.mine&&x.status!=='rejected')).map(x=>Object.assign({},x,{kind:'video',video:x.demo?'img/film.mp4':null,cap:(x.msg||'تهنئة')}));
+function renderVideo(){const L=S.media.filter(m=>m.drive&&m.kind==='video'&&m.status==='approved');
  $('#vcGrid').innerHTML=L.map(m=>tileHTML(Object.assign({},m,{by:m.name}))).join('');$('#vcGrid').onclick=e=>{const t=e.target.closest('.tile');if(t)lbOpen(L.map(m=>Object.assign({},m,{by:m.name})),t.dataset.id)}}
 R.video=renderVideo;
 
@@ -1676,11 +1725,11 @@ R.share=()=>{$('#qrBig').innerHTML=qrSVG(linkFor('moments'));$('#qrUrl').textCon
 /* ============ couple's dashboard ============ */
 let aTab='over',gQ='',gF='all',rvF='all';
 const ATABS=[['over','نظرة عامة','chart'],['guests','المدعوون والروابط','users'],['rsvp','الحضور والتصدير','check'],['review','مراجعة المحتوى','shield'],['content','النصوص والبرنامج','edit'],['phases','المراحل والأقسام','gear'],['media','البث والفيلم والألبومات','live'],['stats','التخزين والإحصاءات','cloud'],['backup','النسخ الاحتياطي','down'],['tech','الربط التقني','key']];
-const admOK=()=>ses.get('ea-adm')==='1';
-$('#admLogin').onsubmit=e=>{e.preventDefault();if($('#admPin').value.trim()==='2027'){ses.set('ea-adm','1');$('#admPin').value='';renderAdmin();toast('أهلاً بالعروسين')}else{toast('رمز غير صحيح — رمز المعاينة 2027');$('#admPin').select()}};
-$('#admOut').onclick=()=>{ses.set('ea-adm','0');renderAdmin()};
+const admOK=()=>isAdm();
+$('#admLogin').onsubmit=e=>{e.preventDefault();const pin=$('#admPin').value.trim();if(!pin)return;Sync.login(pin).then(ok=>{if(ok){$('#admPin').value='';renderAdmin();toast('أهلاً بالعروسين')}else{toast('رمز غير صحيح');$('#admPin').select()}})};
+$('#admOut').onclick=()=>{Sync.logout();renderAdmin()};
 function renderAdmin(){const ok=admOK();$('#admLogin').hidden=ok;$('#admApp').hidden=!ok;if(!ok)return;
- $('#admSub').textContent='المرحلة الآن: '+PH[phase()]+(S.set.phaseMode==='auto'?' (تلقائي)':' (يدوي)')+' · بيانات تجريبية محفوظة في هذا المتصفح';
+ $('#admSub').textContent='المرحلة الآن: '+PH[phase()]+(S.set.phaseMode==='auto'?' (تلقائي)':' (يدوي)')+' · البيانات محفوظة على السيرفر';
  $('#atabs').innerHTML=ATABS.map(([k,t,i])=>`<button data-t="${k}" class="${k===aTab?'on':''}">${ico(i)}${t}${k==='review'&&pendingAll().length?` <span class="st no">${pendingAll().length}</span>`:''}</button>`).join('');
  const B=$('#admBody');B.innerHTML=(A[aTab]||A.over)();(AB[aTab]||(()=>{}))(B)}
 R.admin=renderAdmin;
@@ -1728,7 +1777,7 @@ A.review=()=>{const P=pendingAll().filter(x=>rvF==='all'||x.t===rvF||(rvF==='med
 AB.review=B=>{$('#aPub').onchange=e=>{S.set.autoPublish=e.target.checked;save();toast(e.target.checked?'النشر التلقائي مفعّل':'المراجعة قبل النشر مفعّلة')};
  $('#rvT').onclick=e=>{const b=e.target.closest('button');if(b){rvF=b.dataset.f;renderAdmin()}};
  const ok=$('#okAll');if(ok)ok.onclick=()=>{pendingAll().forEach(x=>x.m.status='approved');save();renderAdmin();toast('تمت الموافقة على الكل')};
- B.onclick=e=>{const vp=e.target.closest('[data-vp]');if(vp){if(URLS[vp.dataset.vp]){new Audio(URLS[vp.dataset.vp]).play().catch(()=>{})}else toast('رسالة تجريبية — التشغيل يعمل مع الرسائل الحقيقية');return}const b=e.target.closest('[data-ok],[data-no],[data-del]');if(!b)return;const[arr,id]=(b.dataset.ok||b.dataset.no||b.dataset.del).split('|'),it=S[arr].find(x=>x.id===id);if(!it)return;
+ B.onclick=e=>{const vp=e.target.closest('[data-vp]');if(vp){{new Audio(URLS[vp.dataset.vp]||(API+'/voice?id='+encodeURIComponent(vp.dataset.vp))).play().catch(()=>toast('الرسالة الصوتية مش متاحة'))}if(0)toast('رسالة تجريبية — التشغيل يعمل مع الرسائل الحقيقية');return}const b=e.target.closest('[data-ok],[data-no],[data-del]');if(!b)return;const[arr,id]=(b.dataset.ok||b.dataset.no||b.dataset.del).split('|'),it=S[arr].find(x=>x.id===id);if(!it)return;
   if(b.dataset.ok){it.status='approved';toast('تم النشر')}else if(b.dataset.no){it.status='rejected';toast('تم الرفض — لن يظهر للمدعوين')}else{S[arr]=S[arr].filter(x=>x!==it);toast('تم الحذف نهائيًا')}save();renderAdmin()}};
 const TXT=[['welcome','رسالة الترحيب','لأنكم جزء من حكايتنا، ولأن فرحتنا لا تكتمل إلا بوجودكم، يسعدنا أن تشاركونا بداية أجمل فصول حياتنا.'],['share','رسالة المشاركة','لكل واحد منكم زاوية مختلفة من حكايتنا، شاركونا اللحظات التي التقطتموها، لنحتفظ بفرحتنا كما رأيتموها بعيونكم.'],['closing','رسالة الختام','من القلب إلى القلب...\nلا تنسونا من جميل دعائكم بأن يبارك الله لنا ويجمع بيننا في خير.\nننتظر لقاءكم بكل حب وشوق.'],['thanks','رسالة الشكر بعد الزفاف','حضوركم ودعواتكم ورسائلكم جعلت ليلتنا أجمل مما تخيلنا. كل صورة شاركتموها وكل كلمة كتبتموها أصبحت جزءًا من ذاكرتنا للأبد.']];
 A.content=()=>`<div class="cols2"><div class="pan card"><h2>${ico('edit')}النصوص العاطفية</h2>${TXT.map(([k,t,d])=>`<label class="field"><span>${t}</span><textarea class="inp" id="tx-${k}" rows="3">${esc(S.set.texts[k]||d)}</textarea></label>`).join('')}<button class="btn sm" id="txSave">حفظ النصوص</button></div>
@@ -1861,6 +1910,7 @@ let lastPh=phase();setInterval(()=>{const p=phase();if(p!==lastPh){lastPh=p;rend
 applyTexts();renderNav();renderPhaseUI();renderGuestBits();
 $('#mapLink').href=mapUrl();$('#gcal').href=gcal();
 route();showIntro(false);
+Sync.start();
 }
 
 </script>

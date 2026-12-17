@@ -1,8 +1,11 @@
 {
   "framework": null,
   "buildCommand": null,
-  "installCommand": null,
   "outputDirectory": null,
+  "regions": ["fra1"],
+  "functions": {
+    "api/*.js": { "maxDuration": 15 }
+  },
   "headers": [
     { "source": "/img/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
   ]
