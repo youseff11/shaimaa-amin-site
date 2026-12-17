@@ -675,24 +675,27 @@ body.dkmin .dkpill{display:inline-flex;align-items:center;gap:6px}
 .tli.done .tc{opacity:.7}.tli.done .node{background:var(--bg2)}
 .tli.cur .tc{border-color:var(--champ);box-shadow:0 0 0 3px color-mix(in srgb,var(--champ) 22%,transparent)}
 </style>
+<style>
+/* بريفيو دعوة بهجة جوه برواز موبايل */
+.ivpv{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.ivpv-k{font-family:'Pinyon Script',cursive;font-size:30px;color:#a88a52;line-height:1.1}
+.ivpv-t{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:26px;color:#2b2419;margin-top:-6px}
+.ivphone{position:relative;width:min(360px,86vw);aspect-ratio:9/18.6;border-radius:46px;padding:11px;background:linear-gradient(160deg,#2a231a,#14110c 60%,#2a231a);box-shadow:0 0 0 1px rgba(199,168,109,.8),0 0 0 4px #fbf8f1,0 0 0 5px rgba(199,168,109,.45),0 40px 70px -30px rgba(60,44,24,.6)}
+.ivphone iframe{display:block;width:100%;height:100%;border:0;border-radius:36px;background:#f6f1e8}
+.ivnotch{position:absolute;left:50%;top:17px;z-index:2;width:84px;height:22px;margin-left:-42px;border-radius:20px;background:#0d0b08;pointer-events:none}
+@media (max-width:420px){.ivphone{width:88vw;border-radius:40px;padding:9px}.ivphone iframe{border-radius:31px}}
+</style>
 <section class="view" id="v-invite" data-title="الدعوة الملكية">
   <div class="inv">
-    <article class="ivcard reveal" aria-label="بطاقة الدعوة">
-      <svg class="cn a"><use href="#corner"/></svg><svg class="cn b"><use href="#corner"/></svg><svg class="cn c"><use href="#corner"/></svg><svg class="cn d"><use href="#corner"/></svg>
-      <p class="bism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-      <p class="ayah">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
-      <p class="ayah-ref">سورة الروم · من الآية 21</p>
-      <svg class="orn"><use href="#orn"/></svg>
-      <p class="iv-to">دعوة خاصة إلى</p>
-      <p class="iv-name" id="ivName">أحبابنا الغاليين</p>
-      <p class="iv-p">بكل الحب والسعادة، يسعدنا أن ندعوكم لمشاركتنا فرحة العمر في حفل زفاف</p>
-      <p class="iv-names gold">الشيماء وأمين</p>
-      <div class="iv-date"><span>الاثنين</span><b>11<small>يناير 2027</small></b><span>السابعة مساءً</span></div>
-      <p class="iv-venue">قاعة الماسة<small>القلج – مركز الخانكة – القليوبية</small></p>
-      <p class="iv-p" style="margin-bottom:0">بوجودكم تكتمل فرحتنا</p>
-      <p class="iv-seats" id="ivSeats" hidden></p>
-      <div class="seal" aria-hidden="true">E&amp;A</div>
-    </article>
+    <div class="ivpv reveal" aria-label="بريفيو الدعوة">
+      <p class="ivpv-k">The Royal Invitation</p>
+      <p class="ivpv-t">دعوتنا كما تصلكم</p>
+      <div class="ivphone"><i class="ivnotch" aria-hidden="true"></i>
+        <iframe id="ivFrame" data-src="https://www.bahja-invitations.com/i/shaimaa-amin/" title="دعوة زفاف الشيماء وأمين" allow="autoplay; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <a class="btn soft" href="https://www.bahja-invitations.com/i/shaimaa-amin/" target="_blank" rel="noopener">افتح الدعوة كاملة</a>
+      <span hidden><span id="ivName"></span><span id="ivSeats" hidden></span></span>
+    </div>
     <div class="ivbtns"><a class="btn" href="#rsvp"><svg class="ic"><use href="#i-check"/></svg>تأكيد الحضور</a><a class="btn soft" href="#venue"><svg class="ic"><use href="#i-pin"/></svg>الموقع</a><button class="btn soft" data-act="cal"><svg class="ic"><use href="#i-cal"/></svg>أضف إلى التقويم</button><a class="btn ghost" id="ivShare" href="#share" target="_blank" rel="noopener"><svg class="ic"><use href="#i-share"/></svg>أرسل الدعوة عبر واتساب</a></div>
   </div>
 </section>
@@ -1431,7 +1434,7 @@ function openMenu(){$('#menu').classList.add('open');$('#menu').setAttribute('ar
 function closeMenu(){$('#menu').classList.remove('open');$('#menu').setAttribute('aria-hidden','true')}
 $('#menuBtn').onclick=openMenu;$('#menuX').onclick=closeMenu;$('#menu').addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
 const R={};/* view renderers, filled below */
-function route(){let h=decodeURIComponent(location.hash.slice(1));
+function route(){setTimeout(()=>{if(cur==='invite'){const f=$('#ivFrame');if(f&&!f.src)f.src=f.dataset.src}},0);let h=decodeURIComponent(location.hash.slice(1));
  if(h.startsWith('invite-')){const c=h.slice(7),g=S.guests.find(x=>x.code===c);if(g&&S.cur!==g.code)setGuest(g.code,true);h='home'}
  if(!VIEWS.includes(h))h='home';cur=h;
  $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
