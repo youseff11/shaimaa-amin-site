@@ -677,13 +677,19 @@ body.dkmin .dkpill{display:inline-flex;align-items:center;gap:6px}
 </style>
 <style>
 /* بريفيو دعوة بهجة جوه برواز موبايل */
-.ivpv{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.ivpv{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .ivpv-k{font-family:'Pinyon Script',cursive;font-size:30px;color:#a88a52;line-height:1.1}
-.ivpv-t{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:26px;color:#2b2419;margin-top:-6px}
-.ivphone{position:relative;width:min(360px,86vw);aspect-ratio:9/18.6;border-radius:46px;padding:11px;background:linear-gradient(160deg,#2a231a,#14110c 60%,#2a231a);box-shadow:0 0 0 1px rgba(199,168,109,.8),0 0 0 4px #fbf8f1,0 0 0 5px rgba(199,168,109,.45),0 40px 70px -30px rgba(60,44,24,.6)}
-.ivphone iframe{display:block;width:100%;height:100%;border:0;border-radius:36px;background:#f6f1e8}
+.ivpv-t{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:24px;color:#2b2419;margin:-8px 0 4px}
+.ivphone{position:relative;height:min(calc(100svh - 236px),620px);min-height:380px;width:auto;max-width:86vw;aspect-ratio:9/18.6;border-radius:46px;padding:11px;background:linear-gradient(160deg,#2a231a,#14110c 60%,#2a231a);box-shadow:0 0 0 1px rgba(199,168,109,.8),0 0 0 4px #fbf8f1,0 0 0 5px rgba(199,168,109,.45),0 40px 70px -30px rgba(60,44,24,.6)}
+.ivscreen{position:absolute;inset:11px;overflow:hidden;border-radius:36px;background:#f6f1e8}
+.ivscreen iframe{position:absolute;top:0;left:0;width:390px;height:844px;border:0;transform-origin:0 0;background:#f6f1e8}
 .ivnotch{position:absolute;left:50%;top:17px;z-index:2;width:84px;height:22px;margin-left:-42px;border-radius:20px;background:#0d0b08;pointer-events:none}
-@media (max-width:420px){.ivphone{width:88vw;border-radius:40px;padding:9px}.ivphone iframe{border-radius:31px}}
+@media (max-width:420px){.ivphone{height:calc(100svh - 290px);min-height:360px;border-radius:34px;padding:8px}.ivscreen{inset:8px;border-radius:27px}.ivpv-t{display:none}.ivnotch{top:13px;width:64px;height:17px;margin-left:-32px}.ivpv-k{font-size:26px}.ivpv-t{font-size:21px}}
+/* صفحة الدعوة: خلفية عاجي هادية بدل صورة الساتان */
+#v-invite .inv::before{background:radial-gradient(60% 45% at 50% 34%,#fffdf8 0%,rgba(255,253,248,0) 70%),radial-gradient(120% 80% at 50% 120%,#efe5d2,rgba(239,229,210,0) 60%),linear-gradient(180deg,#faf7f1,#f4eee3)}
+#v-invite .inv::after{background:radial-gradient(40% 30% at 50% 40%,rgba(199,168,109,.10),rgba(199,168,109,0) 70%)}
+#v-invite .inv{padding-top:calc(64px + var(--dk) + env(safe-area-inset-top));padding-bottom:110px}
+#v-invite .ivbtns{margin-top:22px}
 </style>
 <section class="view" id="v-invite" data-title="الدعوة الملكية">
   <div class="inv">
@@ -691,7 +697,7 @@ body.dkmin .dkpill{display:inline-flex;align-items:center;gap:6px}
       <p class="ivpv-k">The Royal Invitation</p>
       <p class="ivpv-t">دعوتنا كما تصلكم</p>
       <div class="ivphone"><i class="ivnotch" aria-hidden="true"></i>
-        <iframe id="ivFrame" data-src="https://www.bahja-invitations.com/i/shaimaa-amin/" title="دعوة زفاف الشيماء وأمين" allow="autoplay; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <div class="ivscreen"><iframe id="ivFrame" data-src="https://www.bahja-invitations.com/i/shaimaa-amin/" title="دعوة زفاف الشيماء وأمين" allow="autoplay; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
       </div>
       <a class="btn soft" href="https://www.bahja-invitations.com/i/shaimaa-amin/" target="_blank" rel="noopener">افتح الدعوة كاملة</a>
       <span hidden><span id="ivName"></span><span id="ivSeats" hidden></span></span>
@@ -1434,7 +1440,8 @@ function openMenu(){$('#menu').classList.add('open');$('#menu').setAttribute('ar
 function closeMenu(){$('#menu').classList.remove('open');$('#menu').setAttribute('aria-hidden','true')}
 $('#menuBtn').onclick=openMenu;$('#menuX').onclick=closeMenu;$('#menu').addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
 const R={};/* view renderers, filled below */
-function route(){setTimeout(()=>{if(cur==='invite'){const f=$('#ivFrame');if(f&&!f.src)f.src=f.dataset.src}},0);let h=decodeURIComponent(location.hash.slice(1));
+function fitIv(){const sc=$('.ivscreen'),f=$('#ivFrame');if(!sc||!f)return;const k=sc.clientWidth/390;if(!k)return;f.style.transform='scale('+k+')';f.style.height=Math.ceil(sc.clientHeight/k)+'px'}addEventListener('resize',fitIv);
+function route(){setTimeout(()=>{if(cur==='invite'){const f=$('#ivFrame');fitIv();if(f&&!f.src)f.src=f.dataset.src}},0);let h=decodeURIComponent(location.hash.slice(1));
  if(h.startsWith('invite-')){const c=h.slice(7),g=S.guests.find(x=>x.code===c);if(g&&S.cur!==g.code)setGuest(g.code,true);h='home'}
  if(!VIEWS.includes(h))h='home';cur=h;
  $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
